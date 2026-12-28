@@ -73,6 +73,21 @@
       });
       this.pluck(this.scale[12], t + 0.26, 0.12, 1.6);
     },
+    clink() {
+      this.init(); if (!this.ctx || this.muted) return;
+      const t = this.ctx.currentTime;
+      // gentle glass clink: short bright inharmonic partials
+      [[2637, 0.06, 0.22], [4186, 0.035, 0.16], [5588, 0.02, 0.1]].forEach(([f, g0, d]) => {
+        const o = this.ctx.createOscillator(); const g = this.ctx.createGain();
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(g0, t + 0.003);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(g); g.connect(this.master); o.start(t); o.stop(t + d + 0.02);
+      });
+      // cheerful harp chime
+      [10, 12, 14].forEach((i, k) => this.pluck(this.scale[i], t + 0.1 + k * 0.11, 0.13, 2.2));
+    },
     setMuted(m) {
       this.muted = m;
       if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 0.9, this.ctx.currentTime, 0.05);
@@ -509,6 +524,39 @@
   }
   $("#freshNight").addEventListener("click", () => Valley.resetNight());
 
+  /* lucky four-leaf clover */
+  const LUCKY = [
+    "Pronašla si detelinu sa 4 lista — neka ti donese sreću, mir i dobre vesti, Ana!",
+    "Četiri lista, četiri želje: sreća, zdravlje, mir i ljubav. Sve to ti želi ova dolina, Ana.",
+    "Irska ti šalje svoju najsrećniju detelinu. Neka ti sutra donese osmeh i lepe vesti, Ana!",
+    "Detelina sa 4 lista sija samo za tebe. Sreća je već na putu ka tebi, Ana.",
+    "Ko pronađe detelinu sa 4 lista, tog sreća prati. Ti si je pronašla, Ana — neka te prati svuda!"
+  ];
+  let luckyIdx = 0;
+  $("#cloverBtn").addEventListener("click", () => {
+    Audio.init();
+    Audio.chord([8, 10, 12, 13, 15], 0.07, 0.15);
+    const btn = $("#cloverBtn");
+    btn.classList.remove("lucky"); void btn.offsetWidth; btn.classList.add("lucky");
+    setTimeout(() => btn.classList.remove("lucky"), 1200);
+    const box = $("#cloverSparks");
+    const colors = ["#5fe08a", "#f6dfa0", "#9ff5b8", "#e9cd86", "#2fbf63", "#fff3c4"];
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement("span");
+      s.className = "clover-spark";
+      const a = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
+      const d = 34 + Math.random() * 34;
+      s.style.setProperty("--dx", (Math.cos(a) * d).toFixed(1) + "px");
+      s.style.setProperty("--dy", (Math.sin(a) * d - 10).toFixed(1) + "px");
+      s.style.background = colors[i % colors.length];
+      s.style.animationDelay = (Math.random() * 0.12).toFixed(2) + "s";
+      box.appendChild(s);
+      setTimeout(() => s.remove(), 1400);
+    }
+    showAffirmation(LUCKY[luckyIdx % LUCKY.length]);
+    luckyIdx++;
+  });
+
   /* wish modal */
   let lastFocus = null;
   function openModal(id) { lastFocus = document.activeElement; $("#" + id).hidden = false; }
@@ -694,13 +742,14 @@
   const Cozy = {
     count: 0,
     reactions: {
-      pistaci: ["Tigrica veselo cvrkuće i klima glavicom. Pistaći su joj omiljeni!", "Tigrica uzima pistać i zadovoljno ga okreće kljunićem. Hvala ti, Ana!", "Cvrkut, cvrkut! Tigrica je presrećna zbog poslastice."],
+      pistaci: ["Doby veselo cvrkuće i klima glavicom. Pistaći su joj omiljeni!", "Dobrinka uzima pistać i zadovoljno ga okreće kljunićem. Hvala ti, Ana!", "Cvrkut, cvrkut! Doby, naša Dobrinka, je presrećna zbog poslastice."],
       moli_kolacic: ["Moli maše repićem i srećno prihvata kolačić.", "Moli poskakuje od radosti. Kolačić je nestao u trenu!"],
       moli_mazenje: ["Moli se privija uz tvoju ruku i uživa u maženju.", "Moli ti uzvraća najtoplijim pogledom. Maženje je primljeno sa ljubavlju."],
-      mama_kolacic: ["Čokoladna mama dostojanstveno prima kolačić, kao prava gazdarica kuće.", "Čokoladna mama odobrava poslasticu i zadovoljno maše repom."],
-      mama_mazenje: ["Čokoladna mama, gazdarica kuće, zadovoljno se naslanja. Maženje je prihvaćeno.", "Čokoladna mama ti dozvoljava maženje, a to je velika čast."],
+      mama_kolacic: ["Mia dostojanstveno prima kolačić, kao prava gazdarica kuće.", "Mia odobrava poslasticu i zadovoljno maše repom."],
+      mama_mazenje: ["Mia, gazdarica kuće, zadovoljno se naslanja. Maženje je prihvaćeno.", "Mia ti dozvoljava maženje, a to je velika čast."],
       kakao: ["Topli kakao se puši u tvojoj šolji. Uzmi gutljaj i pusti da te veče ušuška, Ana.", "Kakao je spreman, topao i sladak. Ovo je tvoj trenutak mira."],
-      caj: ["Biljni čaj miriše na livadu i mir. Neka te ugreje iznutra, Ana.", "Šolja biljnog čaja i tišina. Ništa više ti večeras ne treba."]
+      caj: ["Biljni čaj miriše na livadu i mir. Neka te ugreje iznutra, Ana.", "Šolja biljnog čaja i tišina. Ništa više ti večeras ne treba."],
+      pivo: ["Hladno svetlo pivo sa belom penom, pod irskim zvezdama. Živeli, Ana!", "Svetlo pivo, zlatno i osvežavajuće. Irska bi bila ponosna na ovaj izbor, Ana.", "Cink! Krigla svetlog piva za tebe. Nazdravi mirnom večeru pod zvezdama."]
     },
     pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; },
     init() {
@@ -754,11 +803,30 @@
     drink(kind) {
       Audio.init();
       this.bump();
-      Audio.chord([5, 8, 10], 0.14, 0.12);
-      const cup = $(".cup");
-      $("#drink").style.fill = kind === "kakao" ? "#5a3a22" : "#9aa85a";
-      cup.classList.add("steaming");
-      this.floaties($("#cupStage"), ["♨", "✦"]);
+      const cup = $("#cupSvg");
+      const beer = $("#beerSvg");
+      const stage = $("#cupStage");
+      $$("[data-drink]").forEach(b => b.classList.toggle("active", b.dataset.drink === kind));
+      if (kind === "pivo") {
+        Audio.clink();
+        cup.setAttribute("hidden", "");
+        cup.classList.remove("steaming");
+        beer.removeAttribute("hidden");
+        this.animate(beer, "pour");
+        this.animate(stage, "fizzing");
+        $("#cupTitle").textContent = "Čaša za tebe";
+        this.floaties(stage, ["✦", "✧", "⋆"]);
+      } else {
+        Audio.chord([5, 8, 10], 0.14, 0.12);
+        beer.setAttribute("hidden", "");
+        beer.classList.remove("pour");
+        stage.classList.remove("fizzing");
+        cup.removeAttribute("hidden");
+        $("#drink").style.fill = kind === "kakao" ? "#5a3a22" : "#9aa85a";
+        cup.classList.add("steaming");
+        $("#cupTitle").textContent = "Šolja za tebe";
+        this.floaties(stage, ["♨", "✦"]);
+      }
       this.say(this.pick(this.reactions[kind]));
     }
   };
