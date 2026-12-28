@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070b18">
+<title>Čarobni irski kutak · Samo za Anu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1226'/%3E%3Cpath d='M20 5a11 11 0 1 0 7 19A9 9 0 0 1 20 5z' fill='%23f1d38a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky-bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path d="M20 4a12 12 0 1 0 8 21A10 10 0 0 1 20 4z" fill="#f1d38a"/><path d="M25 6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#fff3cf"/></svg>
+    </span>
+    <div class="brand-text">
+      <h1>Čarobni irski kutak</h1>
+      <p class="brand-sub">Samo za Anu <span aria-hidden="true">✦</span></p>
+    </div>
+  </div>
+  <div class="sound-controls">
+    <button class="chip reveal-chip" id="revealFab" type="button" aria-controls="finaleModal"><span aria-hidden="true">✦</span> Za Anu</button>
+    <button class="chip" id="harfaBtn" type="button" aria-pressed="false" title="Tiha uspavanka na harfi">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V5c6 1 11 4 13 9-3-1-6-1-9 1" /><path d="M9 7v11M12 9v8M15 11.5v5"/></svg>
+      <span>Harfa</span>
+    </button>
+    <button class="chip" id="zvukBtn" type="button" aria-pressed="true" title="Uključi ili isključi zvuk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 9c1.2 1 1.2 5 0 6M18.5 6.5c2.5 2.5 2.5 8.5 0 11"/><path class="mute-x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+      <span id="zvukLabel">Zvuk</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= DOLINA ================= -->
+  <section class="tab-panel" id="tab-dolina" data-tab="dolina" aria-labelledby="nav-dolina">
+    <div class="section-head">
+      <p class="kicker"><span class="kicker-icon" aria-hidden="true">✦</span> Irska noćna dolina</p>
+      <h2>Dobro veče, Ana</h2>
+      <p class="lead">Dodirni ugašene fenjere i prozore da dolina zasvetli, a zvezdu padalicu uhvati i poveri joj želju.</p>
+    </div>
+
+    <div class="valley-wrap" id="valleyWrap">
+      <canvas id="valley" aria-label="Irska dolina pod zvezdanim nebom"></canvas>
+      <div class="valley-count" id="valleyCount" aria-live="polite">Svetla: <b>0</b> / 8</div>
+      <div class="valley-hint" id="valleyHint">Dodirni fenjer ili prozor</div>
+      <div class="celebration" id="celebration" hidden>
+        <div class="celebration-card">
+          <div class="celebration-stars" aria-hidden="true">✦ ✧ ✦</div>
+          <h3>Dolina je ušuškana u zlatno svetlo</h3>
+          <p>Svih osam svetala gori za tebe, Ana. Neka te ova toplina isprati u miran san.</p>
+          <button class="btn gold" id="freshNight" type="button">Nova zvezdana noć</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="affirmation" id="affirmation" aria-live="polite">
+      <span class="affirmation-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9 3h6l-1 3h-4zM8 6h8v3l2 2v9H6v-9l2-2z"/><path d="M12 11c1.5 1.4 1.5 3.6 0 5-1.5-1.4-1.5-3.6 0-5z"/></svg>
+      </span>
+      <p id="affirmationText">Veče je tvoje, Ana. Upali prvo svetlo i pusti da ti dolina šapne nešto lepo.</p>
+    </div>
+
+    <div class="wish-row">
+      <button class="btn gold" id="wishBtn" type="button">Zamisli želju <span aria-hidden="true">✨</span></button>
+      <p class="wish-count" id="wishCount">Tvoje želje svetle na nebu: <b>0</b></p>
+    </div>
+    <ul class="wish-list" id="wishList" aria-label="Sačuvane želje"></ul>
+  </section>
+
+  <!-- ================= MAPA ================= -->
+  <section class="tab-panel" id="tab-mapa" data-tab="mapa" hidden aria-labelledby="nav-mapa">
+    <div class="section-head">
+      <p class="kicker"><span class="kicker-icon" aria-hidden="true">✧</span> Mapa tajnih koraka</p>
+      <h2>Tajne doline i zamka</h2>
+      <p class="lead">Stara mapa čuva pet skrivenih mesta. Otvori je čarobnim rečima i prati tragove mastila.</p>
+    </div>
+
+    <div class="map-stage" id="mapStage">
+      <div class="parchment" id="parchment">
+        <svg class="map-svg" id="mapSvg" viewBox="0 0 360 500" role="img" aria-label="Pergament mapa irske doline i zamka">
+          <defs>
+            <radialGradient id="pgGrad" cx="50%" cy="45%" r="70%">
+              <stop offset="0" stop-color="#f3e3bd"/>
+              <stop offset="0.7" stop-color="#e6cf9f"/>
+              <stop offset="1" stop-color="#c9a86e"/>
+            </radialGradient>
+            <filter id="paperNoise" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+              <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.24  0 0 0 0 0.1  0 0 0 0.18 0"/>
+              <feComposite operator="in" in2="SourceGraphic"/>
+            </filter>
+            <linearGradient id="sealGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f6dc95"/>
+              <stop offset="0.5" stop-color="#c89a3e"/>
+              <stop offset="1" stop-color="#8d6520"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="360" height="500" rx="6" fill="url(#pgGrad)"/>
+          <rect x="0" y="0" width="360" height="500" rx="6" fill="#8a6430" filter="url(#paperNoise)" opacity="0.55"/>
+          <!-- border -->
+          <rect x="12" y="12" width="336" height="476" rx="3" fill="none" stroke="#5a3a1c" stroke-width="1.6"/>
+          <rect x="17" y="17" width="326" height="466" rx="2" fill="none" stroke="#a67c33" stroke-width="0.8"/>
+          <!-- corner filigree -->
+          <g class="filigree" fill="none" stroke="#5a3a1c" stroke-width="1.3" stroke-linecap="round">
+            <path d="M22 52 C22 32 32 22 52 22 M27 52 C27 36 36 27 52 27 M22 40 C30 40 34 36 34 28"/>
+            <path d="M40 24 q6 -6 12 0 q-6 6 -12 0z" stroke="#a67c33"/>
+            <path d="M24 40 q-6 6 0 12 q6 -6 0 -12z" stroke="#a67c33"/>
+            <g transform="translate(360 0) scale(-1 1)">
+              <path d="M22 52 C22 32 32 22 52 22 M27 52 C27 36 36 27 52 27 M22 40 C30 40 34 36 34 28"/>
+              <path d="M40 24 q6 -6 12 0 q-6 6 -12 0z" stroke="#a67c33"/>
+              <path d="M24 40 q-6 6 0 12 q6 -6 0 -12z" stroke="#a67c33"/>
+            </g>
+            <g transform="translate(0 500) scale(1 -1)">
+              <path d="M22 52 C22 32 32 22 52 22 M27 52 C27 36 36 27 52 27 M22 40 C30 40 34 36 34 28"/>
+              <path d="M40 24 q6 -6 12 0 q-6 6 -12 0z" stroke="#a67c33"/>
+              <path d="M24 40 q-6 6 0 12 q6 -6 0 -12z" stroke="#a67c33"/>
+            </g>
+            <g transform="translate(360 500) scale(-1 -1)">
+              <path d="M22 52 C22 32 32 22 52 22 M27 52 C27 36 36 27 52 27 M22 40 C30 40 34 36 34 28"/>
+              <path d="M40 24 q6 -6 12 0 q-6 6 -12 0z" stroke="#a67c33"/>
+              <path d="M24 40 q-6 6 0 12 q6 -6 0 -12z" stroke="#a67c33"/>
+            </g>
+          </g>
+
+          <g class="map-ink" id="mapInk">
+            <!-- title -->
+            <text x="180" y="50" text-anchor="middle" class="map-title">Mapa tajnih koraka</text>
+            <path d="M110 58 H160 M200 58 H250" stroke="#8a6430" stroke-width="0.8"/>
+            <path d="M180 54 l4 4 -4 4 -4 -4z" fill="#a67c33"/>
+            <text x="180" y="72" text-anchor="middle" class="map-sub">Irska dolina i zamak pod zvezdama</text>
+
+            <!-- hills -->
+            <g fill="none" stroke="#6b4a24" stroke-width="1" opacity="0.7">
+              <path d="M30 214 C60 190 90 196 116 214"/>
+              <path d="M40 222 C66 204 90 208 108 222"/>
+              <path d="M236 330 C262 308 300 310 330 330"/>
+              <path d="M30 404 C58 386 90 390 112 406"/>
+            </g>
+            <!-- river -->
+            <path d="M28 300 C80 290 110 318 160 306 S250 286 332 304" fill="none" stroke="#6d7f86" stroke-width="5" opacity="0.45" stroke-linecap="round"/>
+            <path d="M28 300 C80 290 110 318 160 306 S250 286 332 304" fill="none" stroke="#4d5f68" stroke-width="0.8" opacity="0.6" stroke-dasharray="3 4"/>
+            <!-- trees -->
+            <g fill="#5d6b3a" opacity="0.75" stroke="#4a3a1c" stroke-width="0.6">
+              <path d="M44 372 l6 -14 6 14z"/><path d="M60 380 l5 -12 5 12z"/>
+              <path d="M300 372 l6 -14 6 14z"/><path d="M314 382 l5 -12 5 12z"/>
+              <path d="M150 150 l5 -12 5 12z"/>
+            </g>
+
+            <!-- paths -->
+            <g id="mapPaths" fill="none" stroke="#6b4423" stroke-width="1.4" stroke-dasharray="1 6" stroke-linecap="round">
+              <path id="pathA" d="M180 262 C150 236 120 214 90 190 C70 172 66 150 78 128"/>
+              <path id="pathB" d="M180 262 C214 250 244 226 270 206 C292 190 296 160 284 132"/>
+              <path id="pathC" d="M180 262 C150 290 122 318 100 346 C86 364 80 384 88 404"/>
+              <path id="pathD" d="M180 262 C214 292 244 320 266 346 C280 364 284 384 274 404"/>
+              <path id="pathE" d="M180 262 C182 300 180 340 180 372 C180 392 180 404 180 414"/>
+            </g>
+            <!-- footsteps -->
+            <g id="footsteps" class="footsteps"></g>
+
+            <!-- castle in the middle -->
+            <g class="castle" stroke="#4a2f16" stroke-width="1.1" fill="#e9d3a4">
+              <rect x="160" y="236" width="40" height="30"/>
+              <rect x="152" y="226" width="12" height="40"/>
+              <rect x="196" y="226" width="12" height="40"/>
+              <path d="M150 226 l8 -10 8 10z M194 226 l8 -10 8 10z"/>
+              <path d="M166 236 v-8 h4 v4 h4 v-4 h4 v4 h4 v-4 h4 v8"/>
+              <path d="M176 266 v-10 a4 4 0 0 1 8 0 v10z" fill="#6b4423"/>
+              <rect x="156" y="236" width="4" height="5" fill="#6b4423"/><rect x="200" y="236" width="4" height="5" fill="#6b4423"/>
+              <path d="M158 216 v-8 l7 3z" fill="#8d2f2f" stroke="none"/>
+            </g>
+            <text x="180" y="282" text-anchor="middle" class="map-label small">Zamak</text>
+
+            <!-- compass rose -->
+            <g class="compass" transform="translate(312 352) scale(0.85)">
+              <circle r="22" fill="none" stroke="#5a3a1c" stroke-width="0.9"/>
+              <circle r="17" fill="none" stroke="#a67c33" stroke-width="0.6"/>
+              <path d="M0 -21 L4 0 L0 21 L-4 0Z" fill="#5a3a1c"/>
+              <path d="M-21 0 L0 -4 L21 0 L0 4Z" fill="#8a6430"/>
+              <path d="M0 -21 L4 0 L0 0Z" fill="#a67c33"/>
+              <path d="M-12 -12 L0 -3 L12 -12 L3 0 L12 12 L0 3 L-12 12 L-3 0Z" fill="#6b4423" opacity="0.7"/>
+              <text y="-25" text-anchor="middle" class="compass-n">S</text>
+            </g>
+
+            <!-- spots -->
+            <g class="spots" id="spots"></g>
+          </g>
+        </svg>
+
+        <div class="map-seal-cover" id="mapCover">
+          <div class="cover-inner">
+            <div class="wax-seal" aria-hidden="true">
+              <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="url(#sealGrad)" stroke="#6e4c16" stroke-width="2"/><circle cx="40" cy="40" r="26" fill="none" stroke="#f8e3a6" stroke-width="1" opacity="0.8"/><path d="M40 20 l4.5 12.5 13 0.5 -10.3 8.2 3.6 12.6L40 46.5 29.2 53.8l3.6-12.6L22.5 33l13-0.5z" fill="#6e4c16" opacity="0.85"/></svg>
+            </div>
+            <p class="cover-title">Mapa je zapečaćena</p>
+            <p class="cover-text">Izgovori čarobne reči da se pergament otvori.</p>
+            <button class="btn gold" id="unlockMap" type="button">Svečano se zaklinjem</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-status" id="mapStatus" aria-live="polite">Pečati: <b id="sealCount">0</b> / 5</div>
+    <div class="map-actions">
+      <button class="btn outline" id="foldMap" type="button" hidden>Nestašluk uspeo</button>
+    </div>
+
+    <div class="riddle" id="riddle" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- ================= KUTAK ================= -->
+  <section class="tab-panel" id="tab-kutak" data-tab="kutak" hidden aria-labelledby="nav-kutak">
+    <div class="section-head">
+      <p class="kicker"><span class="kicker-icon" aria-hidden="true">✦</span> Topli kutak za društvo</p>
+      <h2>Veče kraj kamina</h2>
+      <p class="lead">Bez žurbe i bez tajmera. Počasti društvo, pomazi ih i sipaj sebi nešto toplo.</p>
+    </div>
+
+    <div class="cozy-meter" aria-live="polite">
+      <span class="cozy-label">Ušuškanost večeri</span>
+      <span class="cozy-hearts" id="cozyHearts" aria-hidden="true"></span>
+      <b id="cozyCount">0</b>
+    </div>
+
+    <div class="hearth" id="hearth">
+      <svg class="hearth-bg" viewBox="0 0 360 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d18"/><stop offset="1" stop-color="#1a120f"/></linearGradient>
+          <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2f1e"/><stop offset="1" stop-color="#2c1b12"/></linearGradient>
+          <linearGradient id="winSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a1c"/><stop offset="0.6" stop-color="#0f1d3d"/><stop offset="1" stop-color="#16304a"/></linearGradient>
+          <radialGradient id="fireGlow" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#ffbf66" stop-opacity="0.55"/><stop offset="1" stop-color="#ffbf66" stop-opacity="0"/></radialGradient>
+          <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9531e"/><stop offset="0.6" stop-color="#ff9d3c"/><stop offset="1" stop-color="#ffe29a"/></linearGradient>
+        </defs>
+        <rect width="360" height="250" fill="url(#wallGrad)"/>
+        <g stroke="#3a2820" stroke-width="0.6" opacity="0.6">
+          <path d="M0 30 H360 M0 60 H360 M0 90 H360 M0 120 H360 M0 150 H360"/>
+          <path d="M40 0 V30 M120 0 V30 M200 0 V30 M280 0 V30 M80 30 V60 M160 30 V60 M240 30 V60 M320 30 V60 M40 60 V90 M120 60 V90 M200 60 V90 M280 60 V90"/>
+        </g>
+        <!-- window with clear starry sky -->
+        <g>
+          <rect x="196" y="22" width="140" height="112" rx="70" fill="#5a3b22"/>
+          <rect x="202" y="28" width="128" height="100" rx="64" fill="url(#winSky)"/>
+          <path d="M296 44 a12 12 0 1 0 8 21 a10 10 0 0 1 -8 -21z" fill="#f6e2a8"/>
+          <g fill="#fff4d2">
+            <circle cx="226" cy="50" r="1.1"/><circle cx="246" cy="40" r="0.8"/><circle cx="262" cy="58" r="1.2"/><circle cx="236" cy="70" r="0.8"/>
+            <circle cx="280" cy="76" r="0.9"/><circle cx="216" cy="84" r="1"/><circle cx="252" cy="86" r="0.7"/><circle cx="300" cy="92" r="0.8"/>
+            <circle cx="270" cy="40" r="0.7"/><circle cx="312" cy="66" r="1"/>
+          </g>
+          <path d="M202 104 C222 92 240 98 258 92 C280 86 304 96 330 90 L330 128 L202 128 Z" fill="#173d2e"/>
+          <path d="M202 116 C226 106 250 114 274 108 C296 102 312 110 330 106 L330 128 L202 128 Z" fill="#0f2c21"/>
+          <path d="M266 28 V128 M202 78 H330" stroke="#5a3b22" stroke-width="4"/>
+          <rect x="190" y="132" width="152" height="6" rx="2" fill="#6b472a"/>
+        </g>
+        <!-- shelf with candles -->
+        <rect x="22" y="60" width="80" height="5" fill="#5a3b22"/>
+        <rect x="32" y="44" width="8" height="16" fill="#efe0bd"/><path d="M36 36 c3 4 3 7 0 8 c-3 -1 -3 -4 0 -8z" fill="#ffc766"/>
+        <rect x="50" y="38" width="10" height="22" fill="#e6d3aa"/><path d="M55 30 c3 4 3 7 0 8 c-3 -1 -3 -4 0 -8z" fill="#ffc766"/>
+        <rect x="70" y="46" width="22" height="14" fill="#6d4a2c"/><rect x="72" y="42" width="18" height="4" fill="#8a5f38"/>
+        <!-- fireplace -->
+        <rect x="18" y="96" width="128" height="104" fill="#5b5a57"/>
+        <g stroke="#3e3d3b" stroke-width="0.8" opacity="0.8"><path d="M18 116 H146 M18 136 H146 M18 156 H146 M18 176 H146 M40 96 V116 M80 96 V116 M120 96 V116 M30 116 V136 M70 116 V136 M110 116 V136 M40 136 V156 M90 136 V156 M130 136 V156"/></g>
+        <rect x="12" y="88" width="140" height="10" rx="2" fill="#6b472a"/>
+        <path d="M36 200 V140 a46 30 0 0 1 92 0 V200 Z" fill="#1a0e08"/>
+        <circle cx="82" cy="160" r="60" fill="url(#fireGlow)"/>
+        <rect x="50" y="188" width="64" height="8" rx="3" fill="#3b2214"/><rect x="58" y="180" width="50" height="8" rx="3" fill="#4a2a18"/>
+        <path class="flame f1" d="M82 186 C66 170 72 150 80 138 C82 150 92 150 90 136 C104 150 100 174 82 186Z" fill="url(#flame)"/>
+        <path class="flame f2" d="M82 184 C74 174 76 162 82 152 C86 162 92 170 82 184Z" fill="#fff0b8"/>
+        <!-- floor -->
+        <rect x="0" y="200" width="360" height="50" fill="url(#floorGrad)"/>
+        <g stroke="#1f120b" stroke-width="0.7" opacity="0.6"><path d="M0 214 H360 M0 230 H360 M0 246 H360"/></g>
+        <ellipse cx="180" cy="226" rx="150" ry="20" fill="#6e2a2a" opacity="0.55"/>
+        <ellipse cx="180" cy="226" rx="130" ry="15" fill="none" stroke="#c89a4a" stroke-width="0.8" opacity="0.6"/>
+      </svg>
+
+      <div class="companions">
+        <!-- Tigrica -->
+        <div class="companion" id="comp-tigrica">
+          <div class="pet-stage" id="stage-tigrica">
+            <svg class="pet bird" viewBox="0 0 120 130" aria-label="Tigrica na drvenoj prečki">
+              <defs>
+                <linearGradient id="budgieBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe38a"/><stop offset="1" stop-color="#6fb35a"/></linearGradient>
+              </defs>
+              <rect x="8" y="104" width="104" height="7" rx="3.5" fill="#7a4f2a"/>
+              <rect x="8" y="104" width="104" height="2.5" rx="1" fill="#9a6a3c"/>
+              <path d="M56 112 v14 M66 112 v14" stroke="#5a3a1e" stroke-width="4"/>
+              <g class="bird-body">
+                <path d="M52 84 C40 100 34 116 30 124 C40 118 50 110 58 98Z" fill="#3f7fbf"/>
+                <path d="M60 86 C56 104 54 116 52 124 C60 116 66 106 68 94Z" fill="#5aa0d8"/>
+                <ellipse cx="60" cy="66" rx="22" ry="26" fill="url(#budgieBody)"/>
+                <path d="M44 62 C40 76 46 88 56 90 C48 80 46 70 50 60Z" fill="#4d8fc9"/>
+                <circle cx="62" cy="38" r="18" fill="#f4e58a"/>
+                <path d="M50 26 q4 -6 8 -2 M58 22 q4 -6 8 -1 M66 24 q4 -5 7 0" stroke="#2d2a22" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                <path d="M52 34 q6 -3 12 0 M50 40 q7 -3 13 1" stroke="#2d2a22" stroke-width="1.2" fill="none" opacity="0.7"/>
+                <circle cx="68" cy="36" r="3.2" fill="#1d1a17"/><circle cx="69" cy="35" r="1" fill="#fff"/>
+                <circle cx="60" cy="45" r="3.4" fill="#6a4aa8"/>
+                <path d="M74 38 q8 2 4 8 q-4 2 -6 -2z" fill="#d9c27a"/>
+                <path d="M74 40 q4 1 3 3" stroke="#8a7440" stroke-width="0.8" fill="none"/>
+                <g stroke="#2d2a22" stroke-width="0.9" fill="none" opacity="0.55">
+                  <path d="M46 60 q10 4 20 0 M44 68 q12 4 24 0 M46 76 q10 4 20 0"/>
+                </g>
+                <path d="M54 92 l-2 8 M60 92 l0 8" stroke="#d8a0a0" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <h3>Tigrica</h3>
+          <div class="pet-actions">
+            <button class="btn treat" type="button" data-treat="pistaci">Pistaći <span aria-hidden="true">🥜</span></button>
+          </div>
+        </div>
+
+        <!-- Moli -->
+        <div class="companion" id="comp-moli">
+          <div class="pet-stage" id="stage-moli">
+            <svg class="pet dog" viewBox="0 0 130 120" aria-label="Moli, umiljati pas">
+              <ellipse cx="65" cy="110" rx="44" ry="6" fill="#000" opacity="0.25"/>
+              <g class="dog-all">
+                <path class="tail" d="M96 78 C112 74 118 60 112 50" stroke="#e9dcc4" stroke-width="9" fill="none" stroke-linecap="round"/>
+                <ellipse cx="66" cy="84" rx="34" ry="24" fill="#f1e6d2"/>
+                <ellipse cx="66" cy="90" rx="20" ry="14" fill="#fbf5ea"/>
+                <rect x="44" y="92" width="10" height="18" rx="5" fill="#efe2cc"/>
+                <rect x="78" y="92" width="10" height="18" rx="5" fill="#efe2cc"/>
+                <g class="dog-head">
+                  <path d="M34 40 C22 44 20 70 30 80 C38 76 40 60 40 50Z" fill="#d9c3a0"/>
+                  <path d="M96 40 C108 44 110 70 100 80 C92 76 90 60 90 50Z" fill="#d9c3a0"/>
+                  <circle cx="65" cy="56" r="28" fill="#f1e6d2"/>
+                  <ellipse cx="65" cy="66" rx="15" ry="11" fill="#fbf5ea"/>
+                  <ellipse cx="65" cy="60" rx="5" ry="3.6" fill="#2a211c"/>
+                  <path d="M65 64 v4 M65 68 q-5 4 -9 0 M65 68 q5 4 9 0" stroke="#2a211c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                  <circle cx="54" cy="52" r="3.2" fill="#2a211c"/><circle cx="55" cy="51" r="1" fill="#fff"/>
+                  <circle cx="76" cy="52" r="3.2" fill="#2a211c"/><circle cx="77" cy="51" r="1" fill="#fff"/>
+                  <ellipse cx="48" cy="62" rx="4" ry="2.5" fill="#f0b3a8" opacity="0.7"/>
+                  <ellipse cx="82" cy="62" rx="4" ry="2.5" fill="#f0b3a8" opacity="0.7"/>
+                </g>
+                <path d="M46 80 q19 10 38 0" stroke="#b5433f" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <circle cx="65" cy="86" r="3" fill="#e4c27a"/>
+              </g>
+            </svg>
+          </div>
+          <h3>Moli</h3>
+          <div class="pet-actions">
+            <button class="btn treat" type="button" data-treat="kolacic" data-who="moli">Kolačići <span aria-hidden="true">🦴</span></button>
+            <button class="btn treat" type="button" data-treat="mazenje" data-who="moli">Maženje <span aria-hidden="true">💛</span></button>
+          </div>
+        </div>
+
+        <!-- Cokoladna mama -->
+        <div class="companion" id="comp-mama">
+          <div class="pet-stage" id="stage-mama">
+            <svg class="pet dog" viewBox="0 0 140 124" aria-label="Čokoladna mama, čokoladno-smeđi pas">
+              <ellipse cx="70" cy="114" rx="50" ry="6" fill="#000" opacity="0.25"/>
+              <g class="dog-all">
+                <path class="tail" d="M106 80 C124 78 130 64 124 52" stroke="#5a3520" stroke-width="10" fill="none" stroke-linecap="round"/>
+                <ellipse cx="70" cy="86" rx="40" ry="26" fill="#6b4128"/>
+                <ellipse cx="70" cy="92" rx="22" ry="15" fill="#8a5a38"/>
+                <rect x="44" y="94" width="12" height="20" rx="6" fill="#5f3922"/>
+                <rect x="84" y="94" width="12" height="20" rx="6" fill="#5f3922"/>
+                <g class="dog-head">
+                  <path d="M36 36 C20 40 18 72 30 84 C40 78 42 58 42 46Z" fill="#4e2e1a"/>
+                  <path d="M104 36 C120 40 122 72 110 84 C100 78 98 58 98 46Z" fill="#4e2e1a"/>
+                  <circle cx="70" cy="54" r="31" fill="#6b4128"/>
+                  <ellipse cx="70" cy="66" rx="17" ry="12" fill="#8a5a38"/>
+                  <ellipse cx="70" cy="59" rx="5.5" ry="4" fill="#1d1410"/>
+                  <path d="M70 63 v4 M70 67 q-6 4 -10 0 M70 67 q6 4 10 0" stroke="#1d1410" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                  <path d="M52 46 q6 -3 11 0 M77 46 q6 -3 11 0" stroke="#3a2214" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                  <circle cx="58" cy="51" r="3.4" fill="#1d1410"/><circle cx="59" cy="50" r="1" fill="#fff"/>
+                  <circle cx="82" cy="51" r="3.4" fill="#1d1410"/><circle cx="83" cy="50" r="1" fill="#fff"/>
+                </g>
+                <path d="M48 80 q22 10 44 0" stroke="#c9a24a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                <path d="M70 86 l5 6 -5 5 -5 -5z" fill="#e4c27a" stroke="#8d6520" stroke-width="0.8"/>
+              </g>
+            </svg>
+          </div>
+          <h3>Čokoladna mama</h3>
+          <div class="pet-actions">
+            <button class="btn treat" type="button" data-treat="kolacic" data-who="mama">Kolačići <span aria-hidden="true">🦴</span></button>
+            <button class="btn treat" type="button" data-treat="mazenje" data-who="mama">Maženje <span aria-hidden="true">💛</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cup-card">
+      <div class="cup-stage" id="cupStage">
+        <svg class="cup" viewBox="0 0 140 120" aria-label="Šolja za tebe">
+          <ellipse cx="66" cy="108" rx="46" ry="6" fill="#000" opacity="0.25"/>
+          <ellipse cx="66" cy="104" rx="44" ry="7" fill="#e9dcc4"/>
+          <path d="M100 50 q26 4 18 26 q-6 12 -20 10" fill="none" stroke="#efe3cc" stroke-width="7"/>
+          <path d="M26 40 H106 L100 92 Q98 100 88 100 H44 Q34 100 32 92 Z" fill="#f3e9d6"/>
+          <ellipse cx="66" cy="40" rx="40" ry="9" fill="#d8c6a6"/>
+          <ellipse class="drink" id="drink" cx="66" cy="41" rx="35" ry="6.5" fill="#5a3a22"/>
+          <path d="M40 60 q26 10 52 0" stroke="#c9a24a" stroke-width="1.5" fill="none" opacity="0.8"/>
+          <g class="steam" id="steam">
+            <path d="M52 30 C46 22 58 16 52 6"/>
+            <path d="M66 30 C60 20 72 14 66 2"/>
+            <path d="M80 30 C74 22 86 16 80 6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="cup-text">
+        <h3>Šolja za tebe</h3>
+        <div class="pet-actions">
+          <button class="btn treat" type="button" data-drink="kakao">Topli kakao <span aria-hidden="true">☕</span></button>
+          <button class="btn treat" type="button" data-drink="caj">Biljni čaj <span aria-hidden="true">🌿</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="affirmation cozy-reaction" id="cozyReaction" aria-live="polite">
+      <span class="affirmation-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 20 C6 16 3 12.5 3 9 a4.5 4.5 0 0 1 9 -1 a4.5 4.5 0 0 1 9 1 c0 3.5 -3 7 -9 11z"/></svg>
+      </span>
+      <p id="cozyText">Svi su se smestili kraj kamina i čekaju te, Ana. Izaberi koga ćeš prvo da počastiš.</p>
+    </div>
+  </section>
+
+  <!-- ================= TAROT ================= -->
+  <section class="tab-panel" id="tab-tarot" data-tab="tarot" hidden aria-labelledby="nav-tarot">
+    <div class="section-head">
+      <p class="kicker"><span class="kicker-icon" aria-hidden="true">✧</span> Večernji tarot</p>
+      <h2>Karte za mirno veče</h2>
+      <p class="lead">Promisli, izaberi i okreni kartu. Neka ti večeras donese toplu poruku.</p>
+    </div>
+
+    <div class="tarot-modes" role="group" aria-label="Izbor tarot režima">
+      <button class="btn mode active" id="modeOne" type="button" aria-pressed="true">Karta večeri</button>
+      <button class="btn mode" id="modeThree" type="button" aria-pressed="false">Tri karte</button>
+    </div>
+
+    <div class="tarot-table" id="tarotTable">
+      <div class="spread" id="spread"></div>
+      <p class="tarot-hint" id="tarotHint">Dodirni kartu da je okreneš.</p>
+    </div>
+
+    <div class="tarot-readings" id="tarotReadings" aria-live="polite"></div>
+
+    <div class="tarot-actions">
+      <button class="btn gold" id="shuffleBtn" type="button">Promešaj ponovo</button>
+    </div>
+  </section>
+
+  <!-- ================= FINALE ================= -->
+  <section class="finale" id="finale" aria-labelledby="finaleTitle">
+    <div class="finale-divider" aria-hidden="true"><span>✦</span></div>
+    <p class="kicker center"><span class="kicker-icon" aria-hidden="true">✦</span> Završna čestitka</p>
+    <h2 id="finaleTitle" class="center">Studio iz snova</h2>
+    <p class="lead center">Mali pogled u veče u kom je sve na svom mestu, samo za Anu.</p>
+
+    <figure class="studio-card" id="studioCard">
+      <svg viewBox="0 0 720 470" role="img" aria-label="WebGlow Studio: topli studio sa zvezdanim prozorom, stolom sa laptopom i terasom sa đakuzijem i svećama">
+        <defs>
+          <linearGradient id="stWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1420"/><stop offset="1" stop-color="#120d14"/></linearGradient>
+          <linearGradient id="stFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2619"/><stop offset="1" stop-color="#22150e"/></linearGradient>
+          <linearGradient id="stSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05081a"/><stop offset="0.55" stop-color="#0d1836"/><stop offset="1" stop-color="#14294a"/></linearGradient>
+          <linearGradient id="stGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e3a4"/><stop offset="0.5" stop-color="#d4a94f"/><stop offset="1" stop-color="#f3d68a"/></linearGradient>
+          <radialGradient id="stLamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd58a" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="stCandle" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf7a" stop-opacity="0.7"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="stWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7f86"/><stop offset="1" stop-color="#1f4a55"/></linearGradient>
+          <linearGradient id="stScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e7bd"/><stop offset="1" stop-color="#e8c77a"/></linearGradient>
+          <linearGradient id="stDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2230"/><stop offset="1" stop-color="#1a1520"/></linearGradient>
+          <clipPath id="stWinClip"><path d="M60 250 V120 A120 90 0 0 1 300 120 V250 Z"/></clipPath>
+          <clipPath id="stTerraceClip"><rect x="440" y="40" width="250" height="330"/></clipPath>
+        </defs>
+
+        <!-- room -->
+        <rect width="720" height="470" fill="url(#stWall)"/>
+        <rect x="0" y="370" width="440" height="100" fill="url(#stFloor)"/>
+        <g stroke="#2a1c12" stroke-width="1" opacity="0.7"><path d="M0 392 H440 M0 416 H440 M0 442 H440"/></g>
+        <rect x="0" y="366" width="440" height="5" fill="#4a3222"/>
+
+        <!-- window -->
+        <path d="M48 256 V118 A132 100 0 0 1 312 118 V256 Z" fill="#3b2a1c"/>
+        <g clip-path="url(#stWinClip)">
+          <rect x="60" y="30" width="240" height="220" fill="url(#stSky)"/>
+          <g fill="#fff3cf">
+            <circle cx="90" cy="70" r="1.4"/><circle cx="120" cy="52" r="1"/><circle cx="150" cy="80" r="1.6"/><circle cx="200" cy="56" r="1.1"/>
+            <circle cx="236" cy="84" r="1.3"/><circle cx="262" cy="60" r="1"/><circle cx="104" cy="104" r="1"/><circle cx="176" cy="104" r="1.2"/>
+            <circle cx="222" cy="112" r="0.9"/><circle cx="282" cy="104" r="1.2"/><circle cx="136" cy="124" r="0.9"/><circle cx="74" cy="130" r="1"/>
+            <circle cx="250" cy="132" r="1.3"/><circle cx="190" cy="66" r="0.8"/>
+          </g>
+          <g fill="#f8e3a4">
+            <path d="M150 80 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/>
+            <path d="M262 60 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z"/>
+          </g>
+          <path d="M236 62 a18 18 0 1 0 12 31 a15 15 0 0 1 -12 -31z" fill="#f7e4aa"/>
+          <path d="M60 176 C100 150 140 166 180 152 C220 138 260 160 300 146 V250 H60Z" fill="#1f5239"/>
+          <path d="M60 204 C110 182 150 200 196 186 C236 174 270 192 300 182 V250 H60Z" fill="#17402c"/>
+          <path d="M60 228 C100 214 160 226 210 216 C250 208 276 220 300 214 V250 H60Z" fill="#0f2e20"/>
+          <path d="M196 206 C200 222 206 236 214 250" stroke="#8fa7b8" stroke-width="3" opacity="0.45" fill="none"/>
+          <circle cx="120" cy="214" r="2" fill="#ffd27a"/><circle cx="128" cy="216" r="1.6" fill="#ffd27a"/>
+        </g>
+        <path d="M180 30 V250 M60 150 H300" stroke="#3b2a1c" stroke-width="6"/>
+        <rect x="40" y="250" width="280" height="10" rx="2" fill="#5a3e28"/>
+        <!-- curtains -->
+        <path d="M40 40 C60 90 50 180 36 256 L20 256 C30 170 26 90 22 40Z" fill="#3a2230"/>
+        <path d="M320 40 C300 90 310 180 324 256 L340 256 C330 170 334 90 338 40Z" fill="#3a2230"/>
+
+        <!-- SIGN: WebGlow Studio -->
+        <g id="studioSign" transform="translate(180 87) scale(1.5) translate(-180 -87)">
+          <path d="M118 36 V58 M242 36 V58" stroke="#b8903f" stroke-width="2"/>
+          <rect x="78" y="56" width="204" height="62" rx="6" fill="#0a0a0d" stroke="url(#stGold)" stroke-width="2.5"/>
+          <rect x="84" y="62" width="192" height="50" rx="4" fill="none" stroke="#b8903f" stroke-width="0.8" opacity="0.8"/>
+          <text x="180" y="86" text-anchor="middle" class="sign-webglow">WEBGLOW</text>
+          <text x="180" y="108" text-anchor="middle" class="sign-studio">STUDIO</text>
+        </g>
+
+        <!-- pendant lamp -->
+        <path d="M372 0 V150" stroke="#8a6a34" stroke-width="1.5"/>
+        <path d="M350 150 H394 L386 176 H358 Z" fill="#c9a24a"/>
+        <ellipse cx="372" cy="178" rx="14" ry="4" fill="#ffe2a0"/>
+        <circle cx="372" cy="210" r="90" fill="url(#stLamp)"/>
+
+        <!-- shelf with plant -->
+        <rect x="330" y="236" width="92" height="6" fill="#5a3e28"/>
+        <rect x="344" y="214" width="6" height="22" fill="#8a5a38"/><rect x="352" y="208" width="6" height="28" fill="#b8903f"/><rect x="360" y="216" width="6" height="20" fill="#6d4a2c"/>
+        <path d="M392 236 v-14 h18 v14z" fill="#7a5232"/>
+        <path d="M401 222 C392 214 392 204 398 198 C400 208 402 212 401 222 C404 210 410 204 414 204 C412 214 406 220 401 222Z" fill="#3f7a52"/>
+
+        <!-- desk -->
+        <rect x="62" y="318" width="330" height="12" rx="3" fill="#6b472a"/>
+        <rect x="62" y="318" width="330" height="3" fill="#8a5f38"/>
+        <rect x="78" y="330" width="10" height="62" fill="#4a2f1c"/>
+        <rect x="366" y="330" width="10" height="62" fill="#4a2f1c"/>
+        <rect x="300" y="330" width="60" height="40" fill="#543722"/>
+        <circle cx="330" cy="350" r="2.5" fill="#d4a94f"/>
+
+        <!-- laptop -->
+        <g id="laptop">
+          <ellipse cx="214" cy="322" rx="90" ry="16" fill="url(#stLamp)"/>
+          <path d="M160 232 H268 L272 312 H156 Z" fill="#1a1a20" stroke="#3a3a44" stroke-width="1.5"/>
+          <path d="M166 238 H262 L265 306 H163 Z" fill="url(#stScreen)"/>
+          <path d="M176 256 C190 248 204 254 214 250 C226 246 238 252 252 248" stroke="#8a6a34" stroke-width="1.5" fill="none" opacity="0.7"/>
+          <path d="M180 270 H248 M180 280 H236 M180 290 H244" stroke="#8a6a34" stroke-width="1.2" opacity="0.55"/>
+          <path d="M150 312 H278 L286 320 H142 Z" fill="#2a2a32"/>
+        </g>
+        <!-- desk lamp -->
+        <g>
+          <ellipse cx="112" cy="318" rx="18" ry="4" fill="#b8903f"/>
+          <path d="M112 316 C112 290 120 276 136 270" stroke="#b8903f" stroke-width="3" fill="none"/>
+          <path d="M124 262 H152 L146 276 H130 Z" fill="#d4a94f"/>
+          <circle cx="138" cy="284" r="34" fill="url(#stLamp)"/>
+        </g>
+        <!-- mug with steam -->
+        <g>
+          <rect x="318" y="296" width="22" height="22" rx="3" fill="#efe3cc"/>
+          <path d="M340 300 q8 2 0 12" fill="none" stroke="#efe3cc" stroke-width="3"/>
+          <g class="steam steam-slow"><path d="M325 292 C321 286 329 282 325 276"/><path d="M333 292 C329 286 337 282 333 276"/></g>
+        </g>
+        <!-- chair -->
+        <path d="M196 392 H250 L254 470 H192 Z" fill="#2b3a34"/>
+        <path d="M200 344 H246 V394 H200 Z" fill="#34473f" stroke="#c9a24a" stroke-width="1"/>
+
+        <!-- terrace / jacuzzi -->
+        <rect x="440" y="0" width="280" height="470" fill="url(#stDeck)"/>
+        <rect x="432" y="0" width="8" height="470" fill="#3b2a1c"/>
+        <g clip-path="url(#stTerraceClip)">
+          <rect x="440" y="0" width="280" height="230" fill="url(#stSky)"/>
+          <g fill="#fff3cf">
+            <circle cx="470" cy="40" r="1.2"/><circle cx="512" cy="26" r="1"/><circle cx="560" cy="52" r="1.4"/><circle cx="610" cy="30" r="1.1"/>
+            <circle cx="660" cy="58" r="1.3"/><circle cx="490" cy="90" r="1"/><circle cx="540" cy="104" r="1.2"/><circle cx="640" cy="100" r="1"/>
+            <circle cx="690" cy="120" r="0.9"/><circle cx="590" cy="120" r="1.1"/><circle cx="460" cy="140" r="1"/>
+          </g>
+          <path d="M676 34 a16 16 0 1 0 10 28 a13 13 0 0 1 -10 -28z" fill="#f7e4aa"/>
+          <path d="M440 170 C490 146 540 166 590 150 C640 136 680 156 720 146 V240 H440Z" fill="#1d4d36"/>
+          <path d="M440 206 C500 186 560 204 620 190 C660 182 690 194 720 188 V240 H440Z" fill="#123524"/>
+          <!-- string lights -->
+          <path d="M440 70 Q580 110 720 66" stroke="#6b5430" stroke-width="1" fill="none"/>
+          <g fill="#ffd98a"><circle cx="470" cy="80" r="2.4"/><circle cx="505" cy="89" r="2.4"/><circle cx="540" cy="95" r="2.4"/><circle cx="575" cy="98" r="2.4"/><circle cx="610" cy="97" r="2.4"/><circle cx="645" cy="93" r="2.4"/><circle cx="680" cy="86" r="2.4"/></g>
+        </g>
+        <rect x="440" y="236" width="280" height="234" fill="#241c26"/>
+        <g stroke="#171119" stroke-width="1" opacity="0.8"><path d="M440 270 H720 M440 310 H720 M440 350 H720 M440 400 H720 M440 440 H720"/></g>
+        <rect x="440" y="232" width="280" height="6" fill="#4a3a2a"/>
+
+        <!-- candles -->
+        <g id="candles">
+          <circle cx="478" cy="300" r="34" fill="url(#stCandle)"/>
+          <rect x="470" y="300" width="16" height="40" rx="2" fill="#f1e3c2"/><path class="cflame" d="M478 286 c5 7 5 12 0 14 c-5 -2 -5 -7 0 -14z" fill="#ffd27a"/>
+          <circle cx="690" cy="312" r="30" fill="url(#stCandle)"/>
+          <rect x="683" y="312" width="14" height="34" rx="2" fill="#f1e3c2"/><path class="cflame" d="M690 299 c4 6 4 11 0 13 c-4 -2 -4 -7 0 -13z" fill="#ffd27a"/>
+          <rect x="666" y="322" width="12" height="24" rx="2" fill="#e6d3aa"/><path class="cflame" d="M672 311 c4 5 4 9 0 11 c-4 -2 -4 -6 0 -11z" fill="#ffd27a"/>
+          <circle cx="506" cy="330" r="24" fill="url(#stCandle)"/>
+          <rect x="500" y="330" width="12" height="26" rx="2" fill="#e6d3aa"/><path class="cflame" d="M506 319 c4 5 4 9 0 11 c-4 -2 -4 -6 0 -11z" fill="#ffd27a"/>
+        </g>
+
+        <!-- jacuzzi -->
+        <g id="jacuzzi">
+          <ellipse cx="590" cy="420" rx="120" ry="22" fill="#000" opacity="0.35"/>
+          <path d="M484 330 H696 V404 Q696 424 676 424 H504 Q484 424 484 404 Z" fill="#5a4636"/>
+          <path d="M484 330 H696 V344 H484 Z" fill="#7a6048"/>
+          <g stroke="#3e2f24" stroke-width="1" opacity="0.7"><path d="M510 346 V420 M540 346 V422 M570 346 V423 M600 346 V423 M630 346 V422 M660 346 V420"/></g>
+          <ellipse cx="590" cy="330" rx="106" ry="22" fill="#8a6e52"/>
+          <ellipse cx="590" cy="331" rx="94" ry="17" fill="url(#stWater)"/>
+          <g fill="none" stroke="#bfe3df" stroke-width="1.2" opacity="0.55">
+            <ellipse cx="570" cy="331" rx="40" ry="7"/><ellipse cx="612" cy="333" rx="26" ry="5"/>
+          </g>
+          <g fill="#dff3ef" opacity="0.7"><circle cx="540" cy="330" r="2"/><circle cx="556" cy="336" r="1.5"/><circle cx="626" cy="328" r="2"/><circle cx="640" cy="334" r="1.4"/><circle cx="590" cy="338" r="1.6"/></g>
+          <g class="steam steam-jacuzzi">
+            <path d="M540 312 C530 296 550 286 540 268 C534 256 546 248 542 236"/>
+            <path d="M590 310 C580 292 600 282 590 262 C584 250 596 240 592 226"/>
+            <path d="M640 312 C630 296 650 286 640 268 C634 256 646 248 642 236"/>
+          </g>
+          <!-- towel -->
+          <rect x="676" y="318" width="22" height="12" rx="3" fill="#efe3cc"/>
+        </g>
+        <text x="580" y="456" text-anchor="middle" class="terrace-caption">Topla terasa pod zvezdama</text>
+      </svg>
+      <figcaption class="studio-caption">
+        <span class="studio-wordmark"><b>WebGlow</b> <b class="studio-strong">Studio</b></span>
+        <span class="studio-note">Snovi se grade polako, jedno toplo svetlo za drugim.</span>
+      </figcaption>
+    </figure>
+
+    <blockquote class="finale-message">
+      <p>Ana, ovo veče je samo tvoje. Neka ti zvezde iznad irske doline čuvaju mir, a svaka mala želja koju pustiš u nebo neka nađe svoj put.</p>
+      <footer>S ljubavlju, tvoj Čarobni irski kutak <span aria-hidden="true">✦</span></footer>
+    </blockquote>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Glavna navigacija">
+  <button class="tab active" id="nav-dolina" data-tab="dolina" type="button" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18 C6 12 9 13 12 16 C15 11 19 12 22 17"/><path d="M3 21 H21"/><path d="M17 4 a3 3 0 1 0 2 5 a2.5 2.5 0 0 1 -2 -5z"/></svg>
+    <span>Dolina</span>
+  </button>
+  <button class="tab" id="nav-mapa" data-tab="mapa" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6 L9 4 L15 6 L21 4 V18 L15 20 L9 18 L3 20 Z"/><path d="M9 4 V18 M15 6 V20"/></svg>
+    <span>Mapa</span>
+  </button>
+  <button class="tab" id="nav-kutak" data-tab="kutak" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C7 17 4 14 4 10.5 A4 4 0 0 1 12 9 a4 4 0 0 1 8 1.5 C20 14 17 17 12 21z"/></svg>
+    <span>Kutak</span>
+  </button>
+  <button class="tab" id="nav-tarot" data-tab="tarot" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8 l1.2 2.6 2.8 .3 -2.1 1.9 .6 2.8 -2.5 -1.5 -2.5 1.5 .6 -2.8 -2.1 -1.9 2.8 -.3z"/></svg>
+    <span>Tarot</span>
+  </button>
+</nav>
+
+<!-- Wish modal -->
+<div class="modal" id="wishModal" hidden role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-close="wishModal" aria-label="Zatvori">×</button>
+    <div class="modal-star" aria-hidden="true">✦</div>
+    <h3 id="wishTitle">Zamisli želju</h3>
+    <p class="modal-lead">Zvezda padalica je zastala da te sasluša. Napiši želju i pusti je u nebo.</p>
+    <form id="wishForm">
+      <label class="sr-only" for="wishInput">Tvoja želja</label>
+      <textarea id="wishInput" rows="3" maxlength="160" placeholder="Moja želja je..."></textarea>
+      <button class="btn gold full" type="submit">Pusti želju među zvezde <span aria-hidden="true">✨</span></button>
+    </form>
+  </div>
+</div>
+
+<!-- Wish view modal -->
+<div class="modal" id="wishViewModal" hidden role="dialog" aria-modal="true" aria-labelledby="wishViewTitle">
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-close="wishViewModal" aria-label="Zatvori">×</button>
+    <div class="modal-star" aria-hidden="true">✧</div>
+    <h3 id="wishViewTitle">Tvoja zvezda želja</h3>
+    <p class="wish-view-text" id="wishViewText"></p>
+  </div>
+</div>
+
+<!-- Finale reveal modal -->
+<div class="modal finale-modal" id="finaleModal" hidden role="dialog" aria-modal="true" aria-labelledby="finaleModalTitle">
+  <div class="modal-card wide">
+    <button class="modal-close" type="button" data-close="finaleModal" aria-label="Zatvori">×</button>
+    <p class="kicker center">Samo za Anu <span aria-hidden="true">✦</span></p>
+    <h3 id="finaleModalTitle" class="center">Studio iz snova</h3>
+    <div class="finale-modal-body" id="finaleModalBody"></div>
+    <button class="btn gold full" type="button" id="finaleScrollBtn">Pogledaj na dnu stranice</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="game.js"></script>
+</body>
+</html>
